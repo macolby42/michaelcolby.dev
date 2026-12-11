@@ -19,4 +19,4 @@ yarn deploy
 
 Builds the app and publishes `build/` to GitHub Pages via `gh-pages`.
 
-Built with Create React App 3.
+Built with Vite, React 18 and React Router 5. `yarn test` runs a smoke test with Vitest.
