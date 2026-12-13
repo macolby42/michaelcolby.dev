@@ -1,9 +1,84 @@
 ---
 import Base from '../layouts/Base.astro';
+import { resume } from '../data/resume';
+
+const { name, headline, location, links, summary, skills, experience, education, certifications } =
+  resume;
 ---
-<Base title="Michael Colby">
+<Base title={`${name} | ${headline}`} description={summary}>
   <main>
-    <h1>Michael Colby</h1>
-    <p>Software engineer. New site in progress.</p>
+    <header>
+      <h1>{name}</h1>
+      <p class="headline">{headline}</p>
+      <p class="meta">
+        <span>{location}</span>
+        {links.map((l) => <a href={l.href} rel="me">{l.label}</a>)}
+      </p>
+    </header>
+
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <p>{summary}</p>
+    </section>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      {
+        experience.map((job) => (
+          <article class="job">
+            <header>
+              <h3>{job.company}</h3>
+              <p class="meta">
+                {job.location && <span>{job.location}</span>}
+                <span>{job.dates}</span>
+              </p>
+            </header>
+            {job.roles.map((role) => (
+              <div class="role">
+                <h4>
+                  {role.title}
+                  {role.dates && <span class="dates">{role.dates}</span>}
+                </h4>
+                {role.note && <p class="note">{role.note}</p>}
+                <ul>
+                  {role.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </article>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl>
+        {
+          skills.map((s) => (
+            <>
+              <dt>{s.category}</dt>
+              <dd>{s.items.join(', ')}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education &amp; Certifications</h2>
+      {
+        education.map((e) => (
+          <p>
+            <strong>{e.degree}</strong>, {e.school}, {e.year}
+            {e.details && <><br />{e.details}</>}
+          </p>
+        ))
+      }
+      <ul>
+        {certifications.map((c) => <li>{c}</li>)}
+      </ul>
+    </section>
   </main>
 </Base>
