@@ -1,4 +1,8 @@
 ---
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description?: string;
@@ -11,6 +15,7 @@ const { title, description = 'Michael Colby, software engineer.' } = Astro.props
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
   </head>
   <body>
