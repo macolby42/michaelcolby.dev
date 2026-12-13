@@ -1,0 +1,253 @@
+/* Design tokens: change these to restyle the whole site. */
+:root {
+  --paper: #f3eee3;
+  --paper-edge: #e9e2d2;
+  --ink: #23211d;
+  --ink-soft: #5c574d;
+  --rule: #cfc6b3;
+  --accent: #1f6f99; /* a muted take on Arch blue */
+
+  --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --measure: 42rem;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-3: clamp(2.4rem, 6vw, 3.4rem);
+
+  --grain-opacity: 0.09;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1d1c19;
+    --paper-edge: #171613;
+    --ink: #e8e2d4;
+    --ink-soft: #a59f92;
+    --rule: #3a3731;
+    --accent: #6fb3d8;
+    --grain-opacity: 0.06;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper-edge);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, transparent 55%, var(--paper-edge) 100%),
+    var(--paper);
+  position: relative;
+}
+
+/* Paper grain: inline SVG noise, no extra request. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main {
+  position: relative;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vw, 6rem) 1.5rem 5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.mono,
+.meta,
+.dates,
+h2 {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+/* Masthead */
+.masthead h1 {
+  font-size: var(--step-3);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-variation-settings: 'opsz' 60;
+}
+.masthead .headline {
+  font-size: var(--step-1);
+  font-style: italic;
+  margin: 0.4rem 0 1rem;
+  color: var(--ink-soft);
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+}
+
+/* Section headings read like a terminal prompt, quietly. */
+section {
+  margin-top: 3.25rem;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-transform: lowercase;
+  margin-bottom: 1.25rem;
+}
+h2::before {
+  content: '##';
+  color: var(--accent);
+}
+h2::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+/* Experience */
+.job + .job {
+  margin-top: 2.25rem;
+}
+.job > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+}
+.job h3 {
+  font-size: var(--step-1);
+}
+.role {
+  margin-top: 0.9rem;
+}
+.role h4 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  font-size: var(--step-0);
+  font-style: italic;
+  font-weight: 500;
+}
+.note {
+  margin: 0.15rem 0 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+li {
+  margin-top: 0.35rem;
+}
+li::marker {
+  color: var(--rule);
+  content: '– ';
+}
+
+/* Skills */
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  padding-top: 0.15em;
+}
+dd {
+  margin: 0;
+}
+@media (max-width: 34rem) {
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* Print: clean black-on-white, one tidy page flow. */
+@media print {
+  :root {
+    --paper: #fff;
+    --paper-edge: #fff;
+    --ink: #000;
+    --ink-soft: #333;
+    --accent: #000;
+    font-size: 10.5pt;
+  }
+  body::before {
+    display: none;
+  }
+  main {
+    padding: 0;
+    max-width: none;
+  }
+  section {
+    margin-top: 1.5rem;
+  }
+  .job {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: none;
+  }
+}
+
+.dates {
+  font-style: normal;
+}
+li::marker {
+  color: var(--ink-soft);
+}
