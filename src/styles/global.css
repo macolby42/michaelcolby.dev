@@ -8,7 +8,6 @@
   --accent: #1f6f99; /* a muted take on Arch blue */
 
   --font-serif: 'Source Serif 4 Variable', 'Iowan Old Style', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --measure: 42rem;
   --step--1: 0.875rem;
@@ -95,14 +94,17 @@ h4 {
   margin: 0;
 }
 
-.mono,
+/* Quiet labels: serif small caps, no monospace. */
 .meta,
 .dates,
+dt,
 h2 {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  font-variant-caps: small-caps;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  letter-spacing: 0.04em;
   color: var(--ink-soft);
 }
 
@@ -134,12 +136,11 @@ h2 {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  text-transform: lowercase;
+  font-size: var(--step-0);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+  color: var(--ink);
   margin-bottom: 1.25rem;
-}
-h2::before {
-  content: '##';
-  color: var(--accent);
 }
 h2::after {
   content: '';
@@ -199,10 +200,7 @@ dl {
   margin: 0;
 }
 dt {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-  padding-top: 0.15em;
+  padding-top: 0.2em;
 }
 dd {
   margin: 0;
@@ -247,6 +245,7 @@ dd {
 
 .dates {
   font-style: normal;
+  white-space: nowrap;
 }
 li::marker {
   color: var(--ink-soft);
