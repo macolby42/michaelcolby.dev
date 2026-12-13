@@ -1,22 +1,16 @@
 # michaelcolby.dev
 
-Source for my personal site, built with React, React Router and styled-components. Includes `Blaster`, a small canvas space-shooter game in `src/components/Blaster`.
+Source for my personal site: a single-page web resume built with [Astro](https://astro.build) and deployed to GitHub Pages.
 
 ## Run
 
 ```
-yarn install
-yarn start
+npm install
+npm run dev
 ```
 
-Opens on http://localhost:3000.
+Opens on http://localhost:4321.
 
 ## Deploy
 
-```
-yarn deploy
-```
-
-Builds the app and publishes `build/` to GitHub Pages via `gh-pages`.
-
-Built with Create React App 3.
+Pushing to `main` builds and deploys via `.github/workflows/deploy.yml`.
